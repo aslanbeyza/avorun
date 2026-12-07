@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+ * Avorun design tokens — light theme only (brief requirement).
+ * Brand blue is sampled directly from the official logo PDF.
+ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-50: #f1efff;
+  --color-brand-100: #e3deff;
+  --color-brand-200: #c6bdff;
+  --color-brand-300: #9d8cff;
+  --color-brand-400: #6b4dff;
+  --color-brand-500: #2300f4;
+  --color-brand-600: #1d00cc;
+  --color-brand-700: #1700a3;
+  --color-brand-800: #11007a;
+
+  --color-ink: #0b0b14;
+  --color-ink-soft: #2a2a3a;
+  --color-muted: #5b5b6e;
+  --color-subtle: #8a8a9c;
+  --color-line: #e6e6ef;
+  --color-line-strong: #d4d4e0;
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7fb;
+
+  --color-success: #0e9f6e;
+  --color-success-soft: #e7f7f1;
+  --color-danger: #d92d20;
+  --color-danger-soft: #fdecea;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef4e6;
+
+  --shadow-card: 0 1px 2px rgb(11 11 20 / 0.04), 0 1px 1px rgb(11 11 20 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(11 11 20 / 0.16), 0 2px 6px rgb(11 11 20 / 0.06);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible, consistent keyboard focus everywhere */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle dotted grid used behind the hero composition */
+.bg-grid {
+  background-image: radial-gradient(rgb(35 0 244 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
