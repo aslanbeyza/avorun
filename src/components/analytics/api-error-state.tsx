@@ -10,12 +10,10 @@ import { cn } from "@/lib/cn";
 
 const RETRY_AFTER_SECONDS = 10;
 
-/** Full-panel error message tailored to the HTTP status the API returned. */
 export function ApiErrorState({ error, onRetry, retrying }: { error: Error; onRetry: () => void; retrying?: boolean }) {
   const status = error instanceof ApiError ? error.status : 0;
   const info = status === 401 || status === 429 || status === 500 ? STATUS_INFO[status] : null;
 
-  // 429: honour a (mock) Retry-After before enabling the retry button
   const [wait, setWait] = useState(status === 429 ? RETRY_AFTER_SECONDS : 0);
   useEffect(() => {
     if (wait <= 0) return;

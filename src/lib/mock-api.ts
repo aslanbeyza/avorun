@@ -1,8 +1,3 @@
-/**
- * Mock backend. Every function is async and adds latency so the UI has to handle
- * real loading / error states. Data lives in localStorage so it survives reloads.
- * Swapping this file for real fetch() calls would not change any component.
- */
 import { generateProjectAnalytics } from "./analytics";
 import { generateSecret, KEY_PREFIX } from "./api-key";
 import type { ApiKey, CreatedApiKey, NetworkId, Project, ProjectAnalytics, RpcStatusCode } from "./types";
@@ -24,7 +19,7 @@ interface Db {
 }
 
 const STORAGE_KEY = "avorun.mock-db";
-const MAX_PROJECTS = 10;
+export const MAX_PROJECTS = 10;
 
 function seed(): Db {
   const now = Date.now();
@@ -56,9 +51,7 @@ function load(): Db {
         const parsed = JSON.parse(raw) as Db;
         if (parsed.version === 1) return (memoryDb = parsed);
       }
-    } catch {
-      /* corrupted or unavailable storage → reseed */
-    }
+    } catch {}
   }
   memoryDb = seed();
   save(memoryDb);
@@ -69,12 +62,9 @@ function save(db: Db) {
   memoryDb = db;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-  } catch {
-    /* storage may be unavailable (private mode) — keep in memory */
-  }
+  } catch {}
 }
 
-/** Test/demo helper: drop all local changes and go back to seed data. */
 export function resetMockDb() {
   memoryDb = null;
   try {
@@ -83,7 +73,6 @@ export function resetMockDb() {
 }
 
 let latencyMs = 450;
-/** Tests set this to 0. */
 export function setMockLatency(ms: number) {
   latencyMs = ms;
 }
@@ -96,8 +85,6 @@ function delay<T>(value: T, ms = latencyMs): Promise<T> {
 function uid(prefix: string) {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
 }
-
-/* ---------------- Projects ---------------- */
 
 export async function listProjects(): Promise<Project[]> {
   const db = load();
@@ -118,8 +105,6 @@ export async function createProject(input: { name: string; network: NetworkId })
   save({ ...db, projects: [...db.projects, project] });
   return project;
 }
-
-/* ---------------- API keys ---------------- */
 
 export async function listApiKeys(projectId: string): Promise<ApiKey[]> {
   const db = load();
@@ -146,7 +131,6 @@ export async function createApiKey(projectId: string, name: string): Promise<Cre
     status: "active",
     createdAt: new Date().toISOString(),
   };
-  // Only metadata is stored — the full secret leaves this function once and is never persisted.
   save({ ...db, keys: [...db.keys, key] });
   return { key, secret };
 }
@@ -161,8 +145,6 @@ export async function revokeApiKey(keyId: string): Promise<ApiKey> {
   save({ ...db, keys: db.keys.map((k) => (k.id === keyId ? updated : k)) });
   return updated;
 }
-
-/* ---------------- Analytics ---------------- */
 
 export type SimulatedResponse = 200 | Exclude<RpcStatusCode, 200>;
 

@@ -1,6 +1,5 @@
 import type { DailyUsage, NetworkId, ProjectAnalytics, RpcRequestLog, RpcStatusCode, UsageStats } from "./types";
 
-/** Small deterministic PRNG so every project gets stable, "realistic" demo data. */
 function mulberry32(seed: number) {
   return () => {
     seed |= 0;
@@ -36,7 +35,7 @@ function toDateKey(d: Date) {
 
 export function generateProjectAnalytics(projectId: string, network: NetworkId, now = new Date()): ProjectAnalytics {
   const rand = mulberry32(hash(projectId));
-  const scale = 4_000 + Math.floor(rand() * 26_000); // project "size"
+  const scale = 4_000 + Math.floor(rand() * 26_000);
   const errorRate = 0.008 + rand() * 0.035;
 
   const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -46,7 +45,6 @@ export function generateProjectAnalytics(projectId: string, network: NetworkId, 
     const weekendDip = weekday === 0 || weekday === 6 ? 0.72 : 1;
     const growth = 0.85 + i * 0.04;
     const total = Math.round(scale * weekendDip * growth * (0.85 + rand() * 0.3));
-    // one "bad day" with an error spike makes the chart worth reading
     const spike = i === 3 + Math.floor(rand() * 3) ? 2.5 + rand() * 2 : 1;
     const failed = Math.round(total * errorRate * spike);
     return { date: toDateKey(date), success: total - failed, failed };
@@ -54,13 +52,12 @@ export function generateProjectAnalytics(projectId: string, network: NetworkId, 
 
   let cursor = now.getTime();
   const requests: RpcRequestLog[] = Array.from({ length: 48 }, (_, i) => {
-    // Sampled log, so errors are over-represented compared with the daily totals (makes filtering useful)
     const status: RpcStatusCode = rand() < 0.12 + errorRate * 2 ? ([401, 429, 500] as const)[Math.floor(rand() * 3)] : 200;
     const method = RPC_METHODS[Math.floor(rand() * RPC_METHODS.length)];
     const heavy = method === "eth_getLogs" || method === "debug_traceTransaction";
     const base = heavy ? 140 : 28;
     const responseTimeMs = Math.round(base + rand() * (heavy ? 420 : 90) + (status === 500 ? 300 : 0));
-    cursor -= (1 + rand() * 40) * 60_000; // strictly descending timestamps
+    cursor -= (1 + rand() * 40) * 60_000;
     const timestamp = new Date(cursor).toISOString();
     return { id: `${projectId}-req-${i}`, timestamp, network, method, status, responseTimeMs };
   });

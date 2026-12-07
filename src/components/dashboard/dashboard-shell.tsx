@@ -20,12 +20,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh bg-surface">
-      {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-60 border-r border-line bg-white lg:block">
         <SidebarNav />
       </aside>
 
-      {/* Mobile drawer */}
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
           <button className="absolute inset-0 bg-ink/30" aria-label="Close navigation" onClick={() => setDrawer(false)} />

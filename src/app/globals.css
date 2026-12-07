@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-/*
- * Avorun design tokens — light theme only (brief requirement).
- * Brand blue is sampled directly from the official logo PDF.
- */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -50,7 +46,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Visible, consistent keyboard focus everywhere */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
@@ -69,7 +64,6 @@ body {
   }
 }
 
-/* Subtle dotted grid used behind the hero composition */
 .bg-grid {
   background-image: radial-gradient(rgb(35 0 244 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;

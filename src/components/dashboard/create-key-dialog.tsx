@@ -13,11 +13,6 @@ import { useCreateApiKey } from "@/hooks/use-api-keys";
 import { apiKeySchema, type ApiKeyFormValues } from "@/lib/schemas";
 import type { Project } from "@/lib/types";
 
-/**
- * Two-step dialog: (1) name the key, (2) reveal the full secret exactly once.
- * The secret only lives in this component's local state and is dropped on close —
- * after that, only the masked value exists anywhere in the app.
- */
 export function CreateKeyDialog({ project, open, onClose }: { project: Project; open: boolean; onClose: () => void }) {
   const create = useCreateApiKey(project.id);
   const [secret, setSecret] = useState<string | null>(null);

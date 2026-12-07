@@ -1,6 +1,5 @@
 import type { RpcStatusCode } from "@/lib/types";
 
-/** One source of truth for how each RPC response status is explained to the user. */
 export const STATUS_INFO: Record<
   RpcStatusCode,
   { label: string; tone: "success" | "warning" | "danger"; title: string; description: string }

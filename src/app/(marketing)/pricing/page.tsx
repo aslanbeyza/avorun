@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { PageIntro } from "@/components/marketing/page-intro";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { MAX_PROJECTS } from "@/lib/mock-api";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -14,7 +15,7 @@ const PLANS = [
     name: "Beta",
     price: "Free",
     note: "during public beta",
-    features: ["All 6 networks", "RPC, Archive & Trace, Data APIs", "Up to 3 projects", "Usage analytics"],
+    features: ["All 6 networks", "RPC, Archive & Trace, Data APIs", `Up to ${MAX_PROJECTS} projects`, "Usage analytics"],
     cta: { label: "Get Started", href: "/dashboard" },
     featured: true,
   },

@@ -7,7 +7,6 @@ import { useRevokeApiKey } from "@/hooks/use-api-keys";
 import { maskKey } from "@/lib/api-key";
 import type { ApiKey } from "@/lib/types";
 
-/** Confirmation step before an irreversible revoke. */
 export function RevokeKeyDialog({ apiKey, onClose }: { apiKey: ApiKey | null; onClose: () => void }) {
   const revoke = useRevokeApiKey(apiKey?.projectId ?? "");
 

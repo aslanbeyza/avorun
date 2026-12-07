@@ -5,7 +5,6 @@ export interface NetworkInfo {
   name: string;
   short: string;
   chainId: number;
-  /** Accent colour used only for small network badges / dots. */
   color: string;
 }
 

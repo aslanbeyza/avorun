@@ -41,7 +41,6 @@ export function CreateProjectDialog({ open, onClose }: { open: boolean; onClose:
       onClose();
     } catch (err) {
       const message = err instanceof Error ? err.message : "Something went wrong.";
-      // Server-side validation (e.g. duplicate name) is shown on the field itself and as a toast
       setError("name", { message });
       toast.error("Couldn't create project", { description: message });
     }

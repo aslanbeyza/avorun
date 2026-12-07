@@ -1,22 +1,14 @@
-/**
- * Domain models shared by the dashboard (Task 2) and analytics (Task 3).
- */
-
 export type NetworkId = "ethereum" | "base" | "arbitrum" | "optimism" | "polygon" | "bnb";
 
 export interface Project {
   id: string;
   name: string;
   network: NetworkId;
-  createdAt: string; // ISO date
+  createdAt: string;
 }
 
 export type ApiKeyStatus = "active" | "revoked";
 
-/**
- * An API key as stored/listed. The full secret is never persisted:
- * only a prefix + last 4 chars are kept so the list can show a masked value.
- */
 export interface ApiKey {
   id: string;
   projectId: string;
@@ -28,7 +20,6 @@ export interface ApiKey {
   revokedAt?: string;
 }
 
-/** Returned once by createApiKey — the only moment the full secret exists. */
 export interface CreatedApiKey {
   key: ApiKey;
   secret: string;
@@ -46,7 +37,7 @@ export interface RpcRequestLog {
 }
 
 export interface DailyUsage {
-  date: string; // YYYY-MM-DD
+  date: string;
   success: number;
   failed: number;
 }

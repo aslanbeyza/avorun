@@ -48,7 +48,6 @@ describe("api keys", () => {
   });
 
   it("limits a project to 5 active keys", async () => {
-    // prj_defidash starts with 1 active key
     for (let i = 0; i < 4; i++) await createApiKey("prj_defidash", `k${i}`);
     await expect(createApiKey("prj_defidash", "one too many")).rejects.toMatchObject({ status: 403 });
   });

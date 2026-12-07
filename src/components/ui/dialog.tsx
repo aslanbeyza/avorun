@@ -11,14 +11,9 @@ interface DialogProps {
   description?: string;
   children: React.ReactNode;
   className?: string;
-  /** Prevent closing by Escape / backdrop click (e.g. while a request is pending). */
   dismissible?: boolean;
 }
 
-/**
- * Accessible modal built on the native <dialog> element:
- * showModal() gives us focus trapping, Escape handling and an inert background for free.
- */
 export function Dialog({ open, onClose, title, description, children, className, dismissible = true }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();

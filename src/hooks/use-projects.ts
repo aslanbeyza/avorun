@@ -13,10 +13,6 @@ export function useProjects() {
   return useQuery({ queryKey: projectKeys.all, queryFn: listProjects });
 }
 
-/**
- * The project the dashboard is scoped to. Falls back to the first project when the stored
- * id is missing or no longer exists, so every page always has a valid selection.
- */
 export function useActiveProject() {
   const query = useProjects();
   const activeId = useAppStore((s) => s.activeProjectId);

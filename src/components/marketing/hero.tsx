@@ -42,7 +42,6 @@ export function Hero() {
   );
 }
 
-/** Purely presentational "product shot": a request and its response, built in HTML/CSS (no image weight). */
 function HeroComposition() {
   return (
     <div className="relative min-w-0" aria-hidden>

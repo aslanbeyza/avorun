@@ -16,7 +16,6 @@ import type { SimulatedResponse } from "@/lib/mock-api";
 
 export default function AnalyticsPage() {
   const { project, isPending: projectsPending } = useActiveProject();
-  // Demo control: lets reviewers trigger the 401 / 429 / 500 handling on demand
   const [simulate, setSimulate] = useState<SimulatedResponse>(200);
   const analytics = useProjectAnalytics(project?.id, simulate);
 

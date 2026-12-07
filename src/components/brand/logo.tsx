@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-/** Full Avorun wordmark (official vector, extracted from the brand PDF). */
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   return (
     <Link href={href} className={cn("inline-flex items-center", className)} aria-label="Avorun home">
@@ -11,7 +10,6 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
   );
 }
 
-/** Standalone Avorun mark (double zig-zag). Inherits colour via currentColor. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="460 196 446 376" className={cn("text-brand-500", className)} aria-hidden fill="currentColor">

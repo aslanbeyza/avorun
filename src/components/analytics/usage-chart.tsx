@@ -9,13 +9,8 @@ import { formatCompact, formatNumber, formatPercent } from "@/lib/format";
 import type { DailyUsage } from "@/lib/types";
 import { cn } from "@/lib/cn";
 
-// Validated with the dataviz palette checker (CVD ΔE 33.8, contrast ≥ 3:1 on white)
 const COLORS = { success: "#2300F4", failed: "#D92D20" } as const;
 
-/**
- * Failures are ~1–5% of traffic, so they're unreadable on the shared scale.
- * Instead of a second y-axis (misleading), they get their own small chart with its own scale.
- */
 function FailedChart({ data }: { data: DailyUsage[] }) {
   return (
     <div className="mt-6 border-t border-line pt-5">
@@ -117,7 +112,6 @@ export function UsageChart({ data, loading }: { data?: DailyUsage[]; loading?: b
                 width={48}
               />
               <Tooltip content={ChartTooltip} cursor={{ fill: "rgb(35 0 244 / 0.05)" }} />
-              {/* 2px white stroke = the surface gap between stacked segments */}
               <Bar isAnimationActive={false} dataKey="success" name="Successful" stackId="req" fill={COLORS.success} stroke="#fff" strokeWidth={2} />
               <Bar isAnimationActive={false} dataKey="failed" name="Failed" stackId="req" fill={COLORS.failed} stroke="#fff" strokeWidth={2} radius={[4, 4, 0, 0]} />
             </BarChart>

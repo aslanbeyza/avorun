@@ -5,11 +5,6 @@ import { useActiveProject } from "@/hooks/use-projects";
 import { Skeleton } from "@/components/ui/primitives";
 import { getNetwork } from "@/lib/networks";
 
-/**
- * Global project selector in the top bar. Every dashboard page (keys, analytics…) reads the same
- * active project, so switching here re-scopes the whole dashboard.
- * A native <select> keeps it keyboard/screen-reader friendly with zero extra code.
- */
 export function ProjectSwitcher() {
   const { project, projects, isPending, setActiveId } = useActiveProject();
 

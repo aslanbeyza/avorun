@@ -4,11 +4,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { Toaster } from "sonner";
 
-/**
- * App-wide client providers.
- * - TanStack Query: async state (loading / error / cache) for the mock API.
- * - Sonner: success / error toasts for user feedback.
- */
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
     () =>

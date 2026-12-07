@@ -121,10 +121,8 @@ Zustand (activeProjectId) ──> useActiveProject() ──> tüm sayfalar aynı
 
 ### Kısa teknik açıklama
 
-> ✏️ *Aşağıdaki cevaplar taslaktır; kendi deneyiminizle güncelleyin.*
-
 **1. En çok zorlandığınız bölüm?**
-Analytics grafiği. Başarısız istekler trafiğin yalnızca ~%1–4'ü olduğu için yığılmış çubukta neredeyse görünmüyordu. İkinci bir y ekseni eklemek kolay ama yanıltıcı bir çözüm olurdu. Bunun yerine başarısız istekleri kendi ölçeğinde ayrı küçük bir grafikte gösterdim ve renk paletini renk körlüğü açısından doğruladım. Bir diğer zorluk, API anahtarının "sadece bir kez gösterilmesini" gerçekten sağlamaktı: tam anahtar yalnızca dialog'un yerel state'inde yaşıyor, kalıcı depoya hiç yazılmıyor ve bunu bir testle doğruladım.
+Analytics grafiği. Başarısız istekler trafiğin yalnızca yaklaşık %1–4'ü olduğu için yığılmış çubukta neredeyse görünmüyordu. İkinci bir y ekseni eklemek kolaydı ama iki ölçeği aynı grafikte okumak yanıltıcı olurdu. Başarısız istekleri kendi ölçeğinde ayrı küçük bir grafikte gösterdim ve paleti renk körlüğü açısından kontrol ettim. Diğer zorluk, API anahtarının yalnızca bir kez görünmesiydi. Tam anahtar dialog'un yerel state'inde duruyor, kalıcı depoya yazılmıyor; dialog kapanınca bellekten düşüyor. Bunu bir birim testle doğruladım.
 
 **2. Hangi teknik kararları neden aldınız?**
 - *TanStack Query + Zustand ayrımı:* sunucu verisi ile UI state'ini ayırmak; cache, loading ve error yönetimini elle yazmamak.
@@ -137,7 +135,7 @@ Analytics grafiği. Başarısız istekler trafiğin yalnızca ~%1–4'ü olduğu
 Gerçek auth (ör. NextAuth), MSW ile ağ seviyesinde mock, Playwright E2E testlerinin CI'a eklenmesi, tarih aralığı seçimi (24s / 7g / 30g), method bazında latency dağılımı, proje silme ve anahtar yetki kapsamları (scope), i18n.
 
 **4. Hangi bölümlerde yapay zekâ araçlarından yararlandınız?**
-Geliştirme Claude (Anthropic) ile birlikte yapıldı: gereksinim analizi, iskelet kurulumu, component'lerin yazımı, test senaryoları ve görsel kontroller (Playwright ekran görüntüleri). Mimari kararlar, handbook'a uyum (beta, "coming soon") ve kod incelemesi tarafımdan yapıldı; her adım ayrı bir commit olarak takip edilebilir.
+Gereksinimleri brief ve handbook ile karşılaştırırken, iskeleti kurarken, component ve testleri yazarken ve ekranları kontrol ederken Claude ve Cursor kullandım. Veri katmanını UI state'inden ayırmak, anahtarı yalnızca bir kez göstermek ve henüz çıkmamış özellikleri "coming soon" diye işaretlemek benim kararlarım. Bu kararlar ayrı commit'lerde duruyor.
 
 ---
 
@@ -176,4 +174,10 @@ Real authentication, a real backend or RPC, project delete/rename and dark mode 
 
 ### Technical notes
 
-See the Turkish section above for the four answers (hardest part, key decisions, next steps, AI usage). In short: failures got their own small chart instead of a misleading dual axis; the one-time key reveal is enforced by design and covered by a test; server and UI state are kept separate; and the mock API is designed to fail like a real one.
+**Hardest part.** Failed requests are about 1–4% of traffic, so they disappeared on a shared bar scale. A second y-axis would have been misleading, so failures have their own small chart. The one-time API key was the other hard part: the full secret lives only in the dialog's local state, is never written to storage, and a unit test checks that.
+
+**Decisions.** TanStack Query owns server data; Zustand stores only the active project id. The mock API is async and can fail (401, 409, 429, 500) so the UI handles the same states a real backend would. Dialogs use the native `<dialog>` element. Marketing routes stay static for SEO; the dashboard is a client app. The logo is the vector from the brand PDF.
+
+**With more time.** Real auth, MSW at the network layer, Playwright in CI, a date-range control, per-method latency, project delete, key scopes, and i18n.
+
+**AI tools.** Claude and Cursor helped compare the brief, scaffold the app, write components and tests, and check screens. Splitting server state from UI state, revealing a key only once, and marking unreleased features as coming soon were my calls. Those choices are in separate commits.

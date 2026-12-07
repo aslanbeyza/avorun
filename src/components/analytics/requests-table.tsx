@@ -19,7 +19,6 @@ export interface RequestFilters {
   query: string;
 }
 
-/** Pure filter function — kept outside the component so it's unit-testable. */
 export function filterRequests(rows: RpcRequestLog[], f: RequestFilters): RpcRequestLog[] {
   const q = f.query.trim().toLowerCase();
   return rows.filter((r) => {
