@@ -17,8 +17,8 @@ export function SupportedNetworks() {
         </div>
 
         <ul className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
-          {NETWORKS.map((n) => (
-            <li key={n.id} className="flex flex-col gap-4 bg-white p-5">
+          {NETWORKS.map((n, i) => (
+            <li key={n.id} className="motion-rise flex flex-col gap-4 bg-white p-5 transition-colors duration-300 hover:bg-brand-50" style={{ animationDelay: `${i * 60}ms` }}>
               <span
                 className="grid size-10 place-items-center rounded-full text-[11px] font-bold text-white"
                 style={{ background: n.color }}

@@ -49,11 +49,11 @@ export function Services() {
         </div>
 
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {SERVICES.map(({ id, icon: Icon, title, description, points }) => (
-            <li key={id}>
+          {SERVICES.map(({ id, icon: Icon, title, description, points }, i) => (
+            <li key={id} className="motion-rise" style={{ animationDelay: `${i * 90}ms` }}>
               <article
                 id={id}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] hover:border-brand-200 hover:shadow-[var(--shadow-pop)]"
+                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[var(--shadow-pop)]"
               >
                 <div className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-500">
                   <Icon className="size-5" aria-hidden />
