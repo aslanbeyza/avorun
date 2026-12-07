@@ -49,7 +49,7 @@ export default function DocsPage() {
       <PageIntro eyebrow="Documentation" title="Build on Avorun">
         A short demo of the developer docs. The endpoints below are illustrative only.
       </PageIntro>
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-[200px_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-[200px_1fr] [&>*]:min-w-0">
         <nav aria-label="Docs sections" className="md:sticky md:top-24 md:self-start">
           <ul className="flex flex-wrap gap-2 md:flex-col md:gap-1">
             {SECTIONS.map((s) => (
