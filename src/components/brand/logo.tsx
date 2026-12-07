@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   return (
     <Link href={href} className={cn("inline-flex items-center", className)} aria-label="Avorun home">
-      <Image src="/brand/avorun-logo.svg" alt="Avorun" width={118} height={27} priority className="h-[26px] w-auto" />
+      <Image src="/brand/avorun-logo.svg" alt="Avorun" width={118} height={27} priority unoptimized className="h-[26px] w-auto" />
     </Link>
   );
 }
