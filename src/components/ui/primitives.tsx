@@ -37,7 +37,7 @@ export function Badge({
 }
 
 const fieldBase =
-  "h-10 w-full rounded-lg border bg-white px-3 text-sm text-ink placeholder:text-subtle transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger-soft";
+  "h-10 w-full rounded-lg border bg-white px-3 text-sm text-ink placeholder:text-subtle transition-colors focus:border-brand-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-brand-100 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger-soft";
 
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className, ...props }, ref) {
