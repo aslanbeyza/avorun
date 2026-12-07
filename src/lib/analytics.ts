@@ -52,14 +52,16 @@ export function generateProjectAnalytics(projectId: string, network: NetworkId, 
     return { date: toDateKey(date), success: total - failed, failed };
   });
 
+  let cursor = now.getTime();
   const requests: RpcRequestLog[] = Array.from({ length: 48 }, (_, i) => {
-    const r = rand();
-    const status: RpcStatusCode = r < errorRate * 4 ? ([401, 429, 500] as const)[Math.floor(rand() * 3)] : 200;
+    // Sampled log, so errors are over-represented compared with the daily totals (makes filtering useful)
+    const status: RpcStatusCode = rand() < 0.12 + errorRate * 2 ? ([401, 429, 500] as const)[Math.floor(rand() * 3)] : 200;
     const method = RPC_METHODS[Math.floor(rand() * RPC_METHODS.length)];
     const heavy = method === "eth_getLogs" || method === "debug_traceTransaction";
     const base = heavy ? 140 : 28;
     const responseTimeMs = Math.round(base + rand() * (heavy ? 420 : 90) + (status === 500 ? 300 : 0));
-    const timestamp = new Date(now.getTime() - i * (4 + rand() * 30) * 60_000).toISOString();
+    cursor -= (1 + rand() * 40) * 60_000; // strictly descending timestamps
+    const timestamp = new Date(cursor).toISOString();
     return { id: `${projectId}-req-${i}`, timestamp, network, method, status, responseTimeMs };
   });
 
