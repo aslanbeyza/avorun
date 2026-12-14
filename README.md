@@ -2,7 +2,7 @@
   <img src="public/brand/avorun-logo.svg" alt="Avorun" height="40" />
 </p>
 
-<h3 align="center">Frontend Developer Case: Avorun Web3 Infrastructure</h3>
+<h3 align="center">Avorun Web3 Infrastructure</h3>
 
 <p align="center">
   Landing page · Developer dashboard & API key management · RPC usage analytics<br/>
